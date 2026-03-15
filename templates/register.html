@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <title>Adelina's Planner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Dancing+Script:wght@600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #1A1A2E;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #fff;
+        }
+
+        .wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .logo {
+            text-align: center;
+        }
+
+        .logo-name {
+            font-family: 'Dancing Script', cursive;
+            font-size: 42px;
+            color: #efc07b;
+            letter-spacing: 1px;
+            line-height: 1;
+        }
+
+        .logo-sub {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 11px;
+            color: #0f3460;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            margin-top: 6px;
+        }
+
+        .card {
+            width: 380px;
+            background: #16213e;
+            border: 1px solid #0f3460;
+            border-radius: 20px;
+            padding: 40px 36px;
+        }
+
+        h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            font-weight: 400;
+            color: #efc07b;
+            margin-bottom: 6px;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 12px;
+            color: #0f3460;
+            margin-bottom: 32px;
+            letter-spacing: 0.05em;
+        }
+
+        label {
+            display: block;
+            font-size: 11px;
+            font-weight: 500;
+            color: #efc07b;
+            margin-bottom: 8px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            opacity: 0.7;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            background: #1A1A2E;
+            border: 1px solid #0f3460;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            transition: border 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #efc07b;
+        }
+
+        input::placeholder { color: #0f3460; }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #efc07b;
+            color: #1A1A2E;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: opacity 0.2s;
+            margin-top: 4px;
+            letter-spacing: 0.05em;
+        }
+
+        button:hover { opacity: 0.85; }
+
+        .error {
+            background: #1f0000;
+            border: 1px solid #3f0000;
+            color: #ff6b6b;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .link {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 13px;
+            color: #0f3460;
+        }
+
+        .link a {
+            color: #efc07b;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .link a:hover { opacity: 0.7; }
+
+        .divider {
+            height: 1px;
+            background: #0f3460;
+            margin: 24px 0;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="logo">
+            <div class="logo-name">Аделина Петрова</div>
+            <div class="logo-sub">Adelina's Planner</div>
+        </div>
+
+        <div class="card">
+            <h2>Създай акаунт</h2>
+            <p class="subtitle">безплатно и за секунди</p>
+
+            {% if error %}
+                <div class="error">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST">
+                <label>Потребителско име</label>
+                <input type="text" name="username" placeholder="избери username" required>
+                <label>Парола</label>
+                <input type="password" name="password" placeholder="избери парола" required>
+                <button type="submit">Регистрирай се →</button>
+            </form>
+
+            <div class="divider"></div>
+
+            <div class="link">
+                Вече имаш акаунт? <a href="/login">Влез</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

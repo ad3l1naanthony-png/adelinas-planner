@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <title>Adelina's Planner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Dancing+Script:wght@600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #1A1A2E;
+            color: #fff;
+            min-height: 100vh;
+            padding: 48px 20px;
+        }
+
+        .container { max-width: 660px; margin: 0 auto; }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 40px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid #0f3460;
+        }
+
+        .logo-name {
+            font-family: 'Dancing Script', cursive;
+            font-size: 36px;
+            color: #efc07b;
+            line-height: 1;
+        }
+
+        .logo-sub {
+            font-size: 11px;
+            color: #0f3460;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .header-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+        }
+
+        .username { font-size: 12px; color: #efc07b; opacity: 0.6; }
+
+        .logout {
+            font-size: 12px;
+            color: #0f3460;
+            text-decoration: none;
+            border: 1px solid #0f3460;
+            padding: 6px 14px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .logout:hover { color: #efc07b; border-color: #efc07b; }
+
+        /* ADD FORM */
+        .add-card {
+            background: #16213e;
+            border: 1px solid #0f3460;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 32px;
+        }
+
+        .add-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 16px;
+            color: #efc07b;
+            margin-bottom: 16px;
+            letter-spacing: 0.1em;
+            opacity: 0.8;
+        }
+
+        .add-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .add-row input[type="text"] {
+            flex: 1;
+            padding: 11px 16px;
+            background: #1A1A2E;
+            border: 1px solid #0f3460;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            transition: border 0.2s;
+        }
+
+        .add-row input[type="text"]:focus {
+            outline: none;
+            border-color: #efc07b;
+        }
+
+        .add-row input::placeholder { color: #0f3460; }
+
+        .add-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        select, input[type="date"] {
+            flex: 1;
+            padding: 10px 14px;
+            background: #1A1A2E;
+            border: 1px solid #0f3460;
+            border-radius: 10px;
+            font-size: 13px;
+            color: #aaa;
+            font-family: 'Inter', sans-serif;
+            transition: border 0.2s;
+            cursor: pointer;
+        }
+
+        select:focus, input[type="date"]:focus {
+            outline: none;
+            border-color: #efc07b;
+            color: #fff;
+        }
+
+        select option { background: #16213e; }
+
+        .btn-add {
+            width: 100%;
+            padding: 12px;
+            background: #efc07b;
+            color: #1A1A2E;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: opacity 0.2s;
+            letter-spacing: 0.05em;
+        }
+
+        .btn-add:hover { opacity: 0.85; }
+
+        /* FILTERS */
+        .filters {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 6px 16px;
+            background: transparent;
+            border: 1px solid #0f3460;
+            border-radius: 20px;
+            color: #0f3460;
+            font-size: 12px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: #efc07b;
+            border-color: #efc07b;
+            color: #1A1A2E;
+        }
+
+        /* TASKS */
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 13px;
+            color: #0f3460;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .task {
+            background: #16213e;
+            border: 1px solid #0f3460;
+            border-radius: 14px;
+            padding: 16px 20px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .task:hover { border-color: #efc07b; transform: translateX(3px); }
+        .task.done { opacity: 0.35; }
+        .task.removing {
+            animation: slideOut 0.3s ease forwards;
+        }
+
+        @keyframes slideOut {
+            from { opacity: 1; transform: translateX(0); }
+            to { opacity: 0; transform: translateX(20px); }
+        }
+
+        .task-left { display: flex; align-items: center; gap: 14px; }
+
+        .priority-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .priority-high { background: #ef4444; box-shadow: 0 0 6px #ef4444; }
+        .priority-medium { background: #efc07b; box-shadow: 0 0 6px #efc07b; }
+        .priority-low { background: #22c55e; box-shadow: 0 0 6px #22c55e; }
+
+        .task-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 1px solid #0f3460;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            color: #0f3460;
+            flex-shrink: 0;
+        }
+
+        .task.done .task-icon {
+            background: #efc07b;
+            border-color: #efc07b;
+            color: #1A1A2E;
+        }
+
+        .task-title {
+            font-size: 14px;
+            color: #ccc;
+            font-weight: 300;
+        }
+
+        .task.done .task-title {
+            text-decoration: line-through;
+            color: #333;
+        }
+
+        .task-meta {
+            display: flex;
+            gap: 8px;
+            margin-top: 5px;
+            align-items: center;
+        }
+
+        .tag {
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            border: 1px solid #0f3460;
+            color: #0f3460;
+            letter-spacing: 0.05em;
+        }
+
+        .deadline {
+            font-size: 10px;
+            color: #555;
+        }
+
+        .deadline.overdue {
+            color: #ef4444;
+            font-weight: 500;
+        }
+
+        .actions { display: flex; gap: 8px; }
+
+        .btn-done {
+            padding: 6px 14px;
+            background: transparent;
+            color: #efc07b;
+            border: 1px solid #efc07b;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 11px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+            opacity: 0.6;
+        }
+
+        .btn-done:hover { opacity: 1; }
+
+        .btn-delete {
+            padding: 6px 14px;
+            background: transparent;
+            color: #0f3460;
+            border: 1px solid #0f3460;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 11px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-delete:hover { color: #ef4444; border-color: #ef4444; }
+
+        .empty {
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .empty-icon {
+            font-family: 'Dancing Script', cursive;
+            font-size: 48px;
+            color: #efc07b;
+            opacity: 0.2;
+            display: block;
+            margin-bottom: 16px;
+        }
+
+        .empty p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            color: #0f3460;
+            letter-spacing: 0.1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div>
+                <div class="logo-name">Аделина Петрова</div>
+                <div class="logo-sub">Adelina's Planner</div>
+            </div>
+            <div class="header-right">
+                <span class="username">{{ username }}</span>
+                <a href="/logout" class="logout">Изход</a>
+            </div>
+        </div>
+
+        <!-- ADD FORM -->
+        <div class="add-card">
+            <h3>+ Нова задача</h3>
+            <form method="POST" action="/add" id="addForm">
+                <div class="add-row">
+                    <input type="text" name="title" placeholder="Какво трябва да направиш?" required>
+                </div>
+                <div class="add-options">
+                    <select name="priority">
+                        <option value="high">🔴 Висок приоритет</option>
+                        <option value="medium" selected>🟡 Среден приоритет</option>
+                        <option value="low">🟢 Нисък приоритет</option>
+                    </select>
+                    <select name="category">
+                        <option value="general">📌 Общо</option>
+                        <option value="work">💼 Работа</option>
+                        <option value="personal">🌿 Личен живот</option>
+                        <option value="study">📚 Учене</option>
+                    </select>
+                    <input type="date" name="deadline">
+                </div>
+                <button type="submit" class="btn-add">Добави задача →</button>
+            </form>
+        </div>
+
+        <!-- FILTERS -->
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterTasks('all', this)">Всички</button>
+            <button class="filter-btn" onclick="filterTasks('work', this)">💼 Работа</button>
+            <button class="filter-btn" onclick="filterTasks('personal', this)">🌿 Личен живот</button>
+            <button class="filter-btn" onclick="filterTasks('study', this)">📚 Учене</button>
+            <button class="filter-btn" onclick="filterTasks('general', this)">📌 Общо</button>
+        </div>
+
+        {% if tasks %}
+            <div class="section-title">{{ tasks|length }} задачи</div>
+            {% for task in tasks %}
+                <div class="task {% if task.done %}done{% endif %}"
+                     data-category="{{ task.category }}"
+                     id="task-{{ task.id }}">
+                    <div class="task-left">
+                        <div class="priority-dot priority-{{ task.priority }}"></div>
+                        <div class="task-icon">{% if task.done %}✓{% endif %}</div>
+                        <div>
+                            <div class="task-title">{{ task.title }}</div>
+                            <div class="task-meta">
+                                <span class="tag">{{ task.category }}</span>
+                                {% if task.deadline %}
+                                    <span class="deadline {% if task.is_overdue() %}overdue{% endif %}">
+                                        {% if task.is_overdue() %}⚠ просрочена — {% endif %}
+                                        {{ task.deadline }}
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="actions">
+                        {% if not task.done %}
+                            <a href="/done/{{ task.id }}" class="btn-done">Готово</a>
+                        {% endif %}
+                        <a href="#" class="btn-delete"
+                           onclick="deleteTask(event, '{{ task.id }}')">Изтрий</a>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty">
+                <span class="empty-icon">✦</span>
+                <p>Нямаш задачи. Добави първата си.</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <script>
+        function filterTasks(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.task').forEach(task => {
+                if (category === 'all' || task.dataset.category === category) {
+                    task.style.display = 'flex';
+                } else {
+                    task.style.display = 'none';
+                }
+            });
+        }
+
+        function deleteTask(e, id) {
+            e.preventDefault();
+            const task = document.getElementById('task-' + id);
+            task.classList.add('removing');
+            setTimeout(() => {
+                window.location.href = '/delete/' + id;
+            }, 300);
+        }
+    </script>
+<!-- AI CHAT BUTTON -->
+    <div id="ai-btn" onclick="toggleChat()" title="AI Асистент">✦</div>
+
+    <!-- AI CHAT BOX -->
+    <div id="ai-chat">
+        <div id="ai-header">
+            <span>✦ AI Асистент</span>
+            <span onclick="toggleChat()" style="cursor:pointer; opacity:0.5;">✕</span>
+        </div>
+        <div id="ai-messages">
+            <div class="ai-msg bot">Здравей! Аз съм твоят AI асистент. Попитай ме за задачите си! 🌟</div>
+        </div>
+        <div id="ai-input-row">
+            <input type="text" id="ai-input" placeholder="Напиши въпрос..." onkeydown="if(event.key==='Enter') sendMsg()">
+            <button onclick="sendMsg()">→</button>
+        </div>
+    </div>
+
+    <style>
+        #ai-btn {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 56px;
+            height: 56px;
+            background: #efc07b;
+            color: #1A1A2E;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(239,192,123,0.4);
+            transition: transform 0.2s;
+            z-index: 1000;
+        }
+
+        #ai-btn:hover { transform: scale(1.1); }
+
+        #ai-chat {
+            position: fixed;
+            bottom: 100px;
+            right: 32px;
+            width: 340px;
+            background: #16213e;
+            border: 1px solid #0f3460;
+            border-radius: 16px;
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            animation: fadeUp 0.3s ease;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #ai-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            border-bottom: 1px solid #0f3460;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 16px;
+            color: #efc07b;
+        }
+
+        #ai-messages {
+            padding: 16px;
+            height: 280px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .ai-msg {
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            line-height: 1.5;
+            max-width: 85%;
+        }
+
+        .ai-msg.bot {
+            background: #1A1A2E;
+            border: 1px solid #0f3460;
+            color: #ccc;
+            align-self: flex-start;
+        }
+
+        .ai-msg.user {
+            background: #efc07b;
+            color: #1A1A2E;
+            align-self: flex-end;
+            font-weight: 500;
+        }
+
+        .ai-msg.typing {
+            background: #1A1A2E;
+            border: 1px solid #0f3460;
+            color: #0f3460;
+            align-self: flex-start;
+        }
+
+        #ai-input-row {
+            display: flex;
+            gap: 8px;
+            padding: 12px 16px;
+            border-top: 1px solid #0f3460;
+        }
+
+        #ai-input {
+            flex: 1;
+            padding: 10px 14px;
+            background: #1A1A2E;
+            border: 1px solid #0f3460;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 13px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        #ai-input:focus { outline: none; border-color: #efc07b; }
+        #ai-input::placeholder { color: #0f3460; }
+
+        #ai-input-row button {
+            padding: 10px 16px;
+            background: #efc07b;
+            color: #1A1A2E;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: opacity 0.2s;
+        }
+
+        #ai-input-row button:hover { opacity: 0.85; }
+    </style>
+
+    <script>
+        function toggleChat() {
+            const chat = document.getElementById('ai-chat');
+            chat.style.display = chat.style.display === 'flex' ? 'none' : 'flex';
+            chat.style.flexDirection = 'column';
+            if (chat.style.display === 'flex') {
+                document.getElementById('ai-input').focus();
+            }
+        }
+
+        async function sendMsg() {
+            const input = document.getElementById('ai-input');
+            const msg = input.value.trim();
+            if (!msg) return;
+
+            addMsg(msg, 'user');
+            input.value = '';
+
+            const typing = addMsg('Пише...', 'typing');
+
+            try {
+                const res = await fetch('/ai', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: msg })
+                });
+                const data = await res.json();
+                typing.remove();
+                addMsg(data.reply, 'bot');
+            } catch (e) {
+                typing.remove();
+                addMsg('Грешка при свързване с AI.', 'bot');
+            }
+        }
+
+        function addMsg(text, type) {
+            const msgs = document.getElementById('ai-messages');
+            const div = document.createElement('div');
+            div.className = 'ai-msg ' + type;
+            div.textContent = text;
+            msgs.appendChild(div);
+            msgs.scrollTop = msgs.scrollHeight;
+            return div;
+        }
+    </script>
+</body>
+</html>
