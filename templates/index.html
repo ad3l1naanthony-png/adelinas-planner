@@ -335,6 +335,24 @@
             color: #0f3460;
             letter-spacing: 0.1em;
         }
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            body { padding: 24px 12px; }
+
+            .header { flex-direction: column; gap: 16px; }
+            .header-right { flex-direction: row; align-items: center; }
+
+            .add-options { flex-direction: column; }
+
+            .task { flex-direction: column; align-items: flex-start; gap: 12px; }
+            .actions { width: 100%; justify-content: flex-end; }
+
+            .filters { gap: 6px; }
+            .filter-btn { padding: 5px 12px; font-size: 11px; }
+
+            #ai-chat { width: 90vw; right: 5vw; }
+            #ai-btn { bottom: 20px; right: 20px; }
+        }
     </style>
 </head>
 <body>
